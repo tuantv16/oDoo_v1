@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_library_root"
+              name="Library"
+              sequence="10"/>
+
+    <!-- Sub Menu -->
+    <menuitem id="menu_library_student"
+              name="Students"
+              parent="menu_library_root"
+              action="action_library_student"
+              sequence="10"/>
+</odoo>
