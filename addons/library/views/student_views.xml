@@ -9,6 +9,9 @@
                 <field name="id"/>
                 <field name="name"/>
                 <field name="age"/>
+                <field name="school_id"/>  
+                <field name="description"/>
+                <field name="display_info"/>
             </list>
         </field>
     </record>
@@ -24,11 +27,31 @@
                         <field name="id" readonly="1"/>
                         <field name="name"/>
                         <field name="age"/>
+                        <field name="school_id"/>
+                        <field name="description"/>
+                        <field name="display_info"/>
                     </group>
+                    <div class="oe_chatter">
+                        <p>Note: This is mylif99</p>
+                    </div>
                 </sheet>
             </form>
         </field>
     </record>
+
+    <!-- Search View - Tìm kiếm theo School -->
+    <record id="view_library_student_search" model="ir.ui.view">
+        <field name="name">library.student.search</field>
+        <field name="model">library.student</field>
+        <field name="arch" type="xml">
+            <search string="Search Students">
+                <field name="name"/>
+                <field name="school_id"/>
+                <filter string="Group by School" name="group_school" context="{'group_by': 'school_id'}"/>
+            </search>
+        </field>
+    </record>
+
 
     <!-- Action -->
     <record id="action_library_student" model="ir.actions.act_window">
@@ -36,4 +59,5 @@
         <field name="res_model">library.student</field>
         <field name="view_mode">list,form</field>
     </record>
+
 </odoo>

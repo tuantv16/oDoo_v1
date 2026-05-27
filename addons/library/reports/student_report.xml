@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action -->
+    <record id="action_report_student" model="ir.actions.report">
+        <field name="name">Student Report</field>
+        <field name="model">library.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">library.report_student_document</field>
+        <field name="report_file">library.report_student_document</field>
+        <field name="print_report_name">'Student_Report_%s' % object.name</field>
+        <field name="binding_model_id" ref="model_library_student"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Template -->
+    <template id="report_student_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Student Information Card</h2>
+                        <hr/>
+                        
+                        <table class="table table-bordered" style="width: 50%;">
+                            <tr>
+                                <th>ID</th>
+                                <td><t t-esc="student.id"/></td>
+                            </tr>
+                            <tr>
+                                <th>Name</th>
+                                <td><strong><t t-esc="student.name"/></strong></td>
+                            </tr>
+                            <tr>
+                                <th>Age</th>
+                                <td><t t-esc="student.age"/> years old</td>
+                            </tr>
+                            <tr>
+                                <th>Description</th>
+                                <td><t t-esc="student.description or 'N/A'"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

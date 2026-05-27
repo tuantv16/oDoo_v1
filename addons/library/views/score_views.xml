@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_library_score_tree" model="ir.ui.view">
+        <field name="name">library.score.tree</field>
+        <field name="model">library.score</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="id"/>
+                <field name="mathematics"/> 
+                <field name="literature" string="Mô tả"/>
+                <field name="english" string="Tiếng Anh"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_library_score_form" model="ir.ui.view">
+        <field name="name">library.score.form</field>
+        <field name="model">library.score</field>
+        <field name="arch" type="xml">
+            <form string="Score">
+                <sheet>
+                    <group>
+                        <field name="mathematics"/>
+                        <field name="literature"/>
+                        <field name="english"/>
+                        <field name="display_result"/>
+                    </group>
+                   
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action - QUAN TRỌNG: phải có action_library_score -->
+    <record id="action_library_score" model="ir.actions.act_window">
+        <field name="name">Scores</field>
+        <field name="res_model">library.score</field>
+        <field name="view_mode">form</field>
+    </record>
+</odoo>

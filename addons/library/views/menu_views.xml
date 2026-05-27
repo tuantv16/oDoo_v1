@@ -11,4 +11,28 @@
               parent="menu_library_root"
               action="action_library_student"
               sequence="10"/>
+
+    <menuitem id="menu_library_teacher"
+              name="Teachers"
+              parent="menu_library_root"
+              action="action_library_teacher"
+              sequence="20"/>
+
+    <menuitem id="menu_library_school" 
+          name="Schools" 
+          parent="menu_library_root" 
+          action="action_library_school"
+          sequence="30"/>
+
+    <menuitem id="menu_library_score" 
+          name="Scores" 
+          parent="menu_library_root" 
+          action="action_library_score"
+          sequence="40"/>
+          
+    <menuitem id="menu_library_book" 
+          name="Books" 
+          parent="menu_library_root" 
+          action="action_library_book"
+          sequence="50"/>
 </odoo>
