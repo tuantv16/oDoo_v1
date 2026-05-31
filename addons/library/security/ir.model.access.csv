@@ -5,3 +5,6 @@ access_student_update_wizard,access_student_update_wizard,model_student_update_w
 access_library_school,access_library_school,model_library_school,base.group_user,1,1,1,1
 access_library_score,library.score,model_library_score,base.group_user,1,1,1,1
 access_library_book,access_library_book,model_library_book,base.group_user,1,1,1,1
+access_library_author,access.library.author,model_library_author,base.group_user,1,1,1,1
+access_library_category,access.library.category,model_library_category,base.group_user,1,1,1
+access_library_product,library.product,model_library_product,base.group_user,1,1,1,1
